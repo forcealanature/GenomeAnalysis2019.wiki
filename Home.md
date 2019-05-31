@@ -1,3 +1,11 @@
-Welcome to the GenomeAnalysis2019 wiki!
 
-The draft genome of tropical fruit durian (Durio zibethinus)’ (Tean Teh ​et al​. 2017). The project is part of the course Genome Analysis (1MB462) VT2019
+Welcome to the wiki for my project in the course Genome Analysis 1MB46, VT2019 at Uppsala University. The article this project is based on is 
+"The draft genome of tropical fruit durian (Durio zibethinus)" - Tean Teh ​et al​. 2017 
+
+# Structure of this wiki: 
+
+## 1. Additional information
+## 2. Methods
+## 3. Results & Discussion
+## 4. Questions from lab manual
+## 5. References
