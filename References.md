@@ -8,4 +8,4 @@
 
 [5] Lartillot N, Philippe H. 2004. A Bayesian Mixture Model for Across-Site Heterogeneities in the Amino-Acid Replacement Process. Molecular Biology and Evolution 21-6:1095-1109
 
-# *I know I should have referenced all the softwares used, there just wasnt time. 
+***I know I should have referenced all the softwares used, there just wasnt time.** 
