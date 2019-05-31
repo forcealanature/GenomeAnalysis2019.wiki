@@ -2,12 +2,12 @@
 
 My results and discussion part is divided based on each analysis that generated a result that could be discussed. 
 
-The basic structure is
-Basic analysis
-Extra analysis
-Own reflections and questions this project has left me with.
-A small conclusion/summary.
-References
+The basic structure is:
+* Basic analysis
+* Extra analysis
+* Own reflections and questions this project has left me with.
+* A small conclusion/summary.
+* References
 
 Questions from the lab manual can be found under its corresponding wikipage although some of them might be partly discussed in this section as well. 
 For motivation behind the extra analysis and workflows for all processes, see the Methods page. 
@@ -41,25 +41,37 @@ Very good read quality (Figure 4). Used for downstream transcriptomics analysis.
 ### Genome Assembly Evaluation - Quast
 When evaluating my assembly (post BWA and Pilon improvments) of scaffold 6 by comparing it to the one generated in the original paper its evident mine is not as good (Figure 5). Information regarding the meaning of the different measurment values can be found in the ”Questions from lab manual” page. I did not expect to generat an assembly containing only one contig, which to me seemed to idealistic to be realistically achieved doing only one assembly, one mapping and one pilon improvment, but 720 contigs is a fairly high number. The N50 value and longest contig do however support a somewhat acceptable assembly, with presence of fairly long contigs (Figure 5). 
 
+![Figure 5: Quast](https://user-images.githubusercontent.com/47972307/58726327-bf303a80-83e1-11e9-86eb-f8a1f1d5f9a4.png)
 
 There are a number of possible reasons behind the difference in assembly quality, a major one is likely that the authors of the original paper after comparing an assembly using CANU (like mine) with one using FALCON found the falcon one to be more contiguous. They also preformed some more advanced ”seeding” improvments to assemble the smaller contigs [3].  
 
 ### Transcriptome Assembly Evaluation - Transrate
 The Trinity assembled transcriptome was analysed using Transrate (Figure 6). This was mainly done to insure there was some type of content in the assembly and no substantial error had occurred when running trinity. 
 
+![Figure 6: transrate results ](https://user-images.githubusercontent.com/47972307/58726366-d707be80-83e1-11e9-932b-9e5d71cf1a00.png)
+
 The Transcriptome assembly was genome guided, based on the previously acquired assembly. As discussed in the Quast evaluation section, my assembly was not as good as the one generated in the original paper and using this lower quality assembly as a guide for the Transcriptome assembly might have impacted the quality of the generated transcriptome. I opted do do a genome guided assembly rather than a de novo for two reasons; mainly because I understood the aim of the project to be characterization of transcriptome sequences and not finding missing segments or examining spliced variants in the genome assembly. I also estimated the genome guided assembly to be less time consuming than the de novo. 
 
 ### Differential Expression Analysis - Htseq and DESeq2
 The differential expression analysis was carried out based on the maker annotation of my assembly. This annotation was for a number of reasons estimated to be fairly poor (see methods regarding the issues with Maker2). The of course effects the reliability of the differntial expression analysis and I would treat all this data with caution. My one successful maker run annotated 1401 genes, all of which were included in the downstream analysis. DESeq2 generated three major plots visualizing the differential expression data, an MA-plot, PCA-plot and Heatmapp. 
 
+![Figure 7: MA plot](https://user-images.githubusercontent.com/47972307/58726483-19310000-83e2-11e9-8b4c-ad07516b0951.png)
+
 The MA plot (Figure 7) shows the difference in expression between fruit-data and non-fruit-data where fruit-data is used to normalize counts of the other group, non-fruits. This normalization can be seen along the Y axis where dots above the red line at y=0 were more highly expressed in non-fruits than fruit, whereas dots below y=0 were more highly expressed in fruit than in non-fruits. The dots in red show the results that are significant by p-value. The diagonal line is likely due to the fact that I did not remove genes from the count matrix that have 10 or less counts. This often results in a high number of genes with low read counts that results in a straight line of dots.
 
+![Figure 8: PCA plot](https://user-images.githubusercontent.com/47972307/58726485-1c2bf080-83e2-11e9-9560-e5341860e348.png)
+
 The PCA plot (Figure 8) generated shows that most variance was between aril and the other groups root, leaf, and stem. Interestingly though, along PCA it’s the variance is more spread out. I could make guesses at the biological interpretation for this, although these can be completely off as it has been years since I took plant physiology. One explanation for the aril being so different could be that it has very different expressions due to its role in the development and reproduction, where none of the other tissues are particularly prominent actors. Leafs carry the major responsibility for photosynthesis which also, my guess is, would generate very different expressions from a tissue such as stem or root which primarily grows.
+
+![Figure 9: Heatmap](https://user-images.githubusercontent.com/47972307/58726586-6b722100-83e2-11e9-8061-8cb746bb980c.png)
+
 Heat maps such as the one above (Figure 9), generated for the 30 most expressed genes in my transcriptome, is used to visualize the potential relatedness of genes within or between different groups as well as the difference in expression of a specific gene within or between groups. Red boxes next to genes in the chart above shows that the gene has been up-regulated within that test group. Blue boxes similarly denote down regulation. The heat mapp shows strong differences in expression between fruit and non-fruit tissues, as expected, as an arild has a very different physiological role. All models correspond to an annotated gene, and I wished I had had the time to blast the sequences of these models to find out the physiological function of each gene. I did do that for Model871 (Figure 10), which was very highly expressed in the aril and very lowly expressed in the non-fruit tissue, implying it plays an important role during development that lessens in the plants growth phase.
 
 ## Extra analysis
 ### Substitution model selection - ModelFinder 
 One of the most important parts of my extra analysis was to investigate if the use of HKY as the best substitution model for all partitions, i.e all genes, by the original authors was correct. The original authors used a feauture incorporated in the BEAST software, bModelTest to find the best fitting model. I decided to investigate substitution models using a different software, ModelFinder, meaning I had slightly different models to choose from and the selection was made using different algorithms than the one incorporated in BEAST. ModelFinder is incorporated in the maximum liklihood based analysis tool IQtree [4]. ModelFinder selected from 286 models in total and generated a top model for all genes, where HKY was the top selection for only one (gene 8) out of the 49 genes tested.
+
+
 
 The top selected models in almost all other cases were either a TIM, TPM or K2P model (Figure 11). More information about these models can be found in the ModelFinder manual but what can be said about them is that they in difference to the HKY model allows for heterogeneity amongst sites (substitutions do not occur at equal rates over the whole sequence) but, same as HKY, assumes equal base rates (as many Gs as As etc.). I proceeded with these models when using a concatenation of the 49 sequences to generate a phylogenetic tree in IQTree. 
 
